@@ -1,8 +1,10 @@
 {
   "name": "Josué Gomes — Telecom & Engenharia de Software",
   "short_name": "jjunior.dev",
-  "description": "Líder de equipe de rede e infraestrutura — LTE privada, fibra óptica, cabeamento, data centers e monitoramento em ambientes críticos de mineração.",
-  "start_url": "/",
+  "description": "20+ anos em redes e infraestrutura em ambientes críticos — LTE privada, fibra óptica, data centers, monitoramento e comunicação crítica.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1b1e29",
   "theme_color": "#1b1e29",
@@ -13,6 +15,12 @@
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

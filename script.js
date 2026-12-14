@@ -28,7 +28,7 @@
     if (stored === "light" || stored === "dark") {
       theme = stored;
     } else {
-      theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      theme = "dark"; /* primeira visita: tema escuro, identidade visual do site */
     }
     applyTheme(theme, false);
   }
@@ -164,27 +164,48 @@
   var projectsToggle = document.getElementById("projects-toggle");
   var VISIBLE_PROJECTS = 6;
   var projectsExpanded = false;
+  var activeProjectFilter = "all";
+  var projectFilterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-project-filter]"));
+  var projectsCount = document.getElementById("projects-count");
 
   function getProjCards() {
     return Array.prototype.slice.call(document.querySelectorAll("#projects-grid .projects__card"));
   }
 
   function syncProjectsCollapse() {
-    if (!projectsToggle) return;
     var cards = getProjCards();
+    var matching = cards.filter(function (card) {
+      return activeProjectFilter === "all" || card.getAttribute("data-category") === activeProjectFilter;
+    });
+    cards.forEach(function (card) {
+      card.classList.toggle("is-filtered-out", matching.indexOf(card) === -1);
+    });
+    matching.forEach(function (card, i) {
+      card.classList.toggle("is-collapsed", !projectsExpanded && i >= VISIBLE_PROJECTS);
+    });
+    if (projectsCount) {
+      projectsCount.textContent = matching.length + (matching.length === 1 ? " projeto nesta área" : " projetos nesta área");
+    }
+    if (!projectsToggle) return;
     projectsToggle.setAttribute("aria-expanded", projectsExpanded ? "true" : "false");
     projectsToggle.classList.toggle("is-open", projectsExpanded);
     var label = projectsToggle.querySelector("span");
     if (label) label.textContent = projectsExpanded ? "Mostrar menos" : "Mostrar mais projetos";
-    if (cards.length <= VISIBLE_PROJECTS) {
-      projectsToggle.style.display = "none";
-      return;
-    }
-    projectsToggle.style.display = "";
-    cards.forEach(function (card, i) {
-      card.classList.toggle("is-collapsed", !projectsExpanded && i >= VISIBLE_PROJECTS);
-    });
+    projectsToggle.style.display = matching.length <= VISIBLE_PROJECTS ? "none" : "";
   }
+
+  projectFilterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeProjectFilter = btn.getAttribute("data-project-filter") || "all";
+      projectsExpanded = false;
+      projectFilterBtns.forEach(function (other) {
+        var active = other === btn;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      syncProjectsCollapse();
+    });
+  });
 
   syncProjectsCollapse();
 
@@ -248,6 +269,7 @@
           var li = document.createElement("li");
           li.className = "projects__card";
           li.setAttribute("data-reveal", "fade");
+          li.setAttribute("data-category", "software");
           var lang = repo.language ? escHtml(repo.language) : "GitHub";
           li.innerHTML =
             '<span class="projects__card__bg"></span>' +

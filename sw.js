@@ -1,14 +1,14 @@
-const CACHE_NAME = 'jjunior-dev-v5';
+const CACHE_NAME = 'jjunior-dev-v6';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/script.js',
-  '/manifest.json',
-  '/img/favicon.svg',
-  '/img/favicon-32x32.png',
-  '/img/favicon-192x192.png',
-  '/img/apple-touch-icon.png'
+  './',
+  './index.html',
+  './style.css?v=17',
+  './script.js?v=16',
+  './manifest.json',
+  './img/favicon.svg',
+  './img/favicon-32x32.png',
+  './img/favicon-192x192.png',
+  './img/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
@@ -49,7 +49,7 @@ self.addEventListener('fetch', event => {
         })
         .catch(() =>
           caches.match(request)
-            .then(cached => cached || caches.match('/index.html'))
+            .then(cached => cached || caches.match('./index.html'))
         )
     );
     return;
