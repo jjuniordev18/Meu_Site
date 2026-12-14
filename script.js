@@ -264,7 +264,8 @@
           if (added >= MAX_DYNAMIC_PROJECTS) return;
           if (!repo || repo.fork || !repo.description) return;
           var name = repo.name || "";
-          if (name === "Meu_Site" || known[name.toLowerCase()]) return;
+          var lowerName = name.toLowerCase();
+          if (lowerName === "meu_site" || lowerName === GH_USER.toLowerCase() || known[lowerName]) return;
           known[name.toLowerCase()] = true;
           var li = document.createElement("li");
           li.className = "projects__card";

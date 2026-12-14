@@ -2263,3 +2263,8 @@ html[data-theme="light"] .projects__card.is-touched .projects__card__bg {
   margin-block: var(--space-xl);
 }
 @media (prefers-reduced-motion: reduce) { .hero__identity { opacity: 1; animation: none; } }
+
+/* menu: sem efeito de rolagem de texto (rótulo sempre legível no hover) */
+.nav__links a span, .footer__links a span { transform: none !important; }
+.nav__links a span::after, .footer__links a span::after { content: none !important; }
+.nav__links a:hover, .footer__links a:hover { color: var(--color-accent-2); }
