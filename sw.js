@@ -1,9 +1,9 @@
-const CACHE_NAME = 'jjunior-dev-v8';
+const CACHE_NAME = 'jjunior-dev-v9';
 const ASSETS = [
   './',
   './index.html',
   './style.css?v=19',
-  './script.js?v=18',
+  './script.js?v=19',
   './manifest.json',
   './img/favicon.svg',
   './img/favicon-32x32.png',

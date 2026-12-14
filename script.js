@@ -267,6 +267,10 @@
     grid.querySelectorAll(".projects__name").forEach(function (n) {
       known[n.textContent.trim().toLowerCase()] = true;
     });
+    grid.querySelectorAll('a[href*="github.com/jjuniordev18/"]').forEach(function (a) {
+      var m = a.getAttribute("href").match(/github\.com\/jjuniordev18\/([^/?#]+)/i);
+      if (m) known[m[1].toLowerCase()] = true;
+    });
     var url = "https://api.github.com/users/" + GH_USER + "/repos?sort=updated&per_page=60&type=all";
     fetch(url)
       .then(function (res) { if (!res.ok) throw new Error("github " + res.status); return res.json(); })
