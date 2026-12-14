@@ -167,6 +167,8 @@
   var activeProjectFilter = "all";
   var projectFilterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-project-filter]"));
   var projectsCount = document.getElementById("projects-count");
+  var projectsSearch = document.getElementById("projects-search");
+  var projectQuery = "";
 
   function getProjCards() {
     return Array.prototype.slice.call(document.querySelectorAll("#projects-grid .projects__card"));
@@ -175,7 +177,9 @@
   function syncProjectsCollapse() {
     var cards = getProjCards();
     var matching = cards.filter(function (card) {
-      return activeProjectFilter === "all" || card.getAttribute("data-category") === activeProjectFilter;
+      var inFilter = activeProjectFilter === "all" || card.getAttribute("data-category") === activeProjectFilter;
+      var inSearch = !projectQuery || card.textContent.toLowerCase().indexOf(projectQuery) !== -1;
+      return inFilter && inSearch;
     });
     cards.forEach(function (card) {
       card.classList.toggle("is-filtered-out", matching.indexOf(card) === -1);
@@ -184,7 +188,7 @@
       card.classList.toggle("is-collapsed", !projectsExpanded && i >= VISIBLE_PROJECTS);
     });
     if (projectsCount) {
-      projectsCount.textContent = matching.length + (matching.length === 1 ? " projeto nesta área" : " projetos nesta área");
+      projectsCount.textContent = matching.length + (matching.length === 1 ? " projeto encontrado" : " projetos encontrados");
     }
     if (!projectsToggle) return;
     projectsToggle.setAttribute("aria-expanded", projectsExpanded ? "true" : "false");
@@ -192,6 +196,14 @@
     var label = projectsToggle.querySelector("span");
     if (label) label.textContent = projectsExpanded ? "Mostrar menos" : "Mostrar mais projetos";
     projectsToggle.style.display = matching.length <= VISIBLE_PROJECTS ? "none" : "";
+  }
+
+  if (projectsSearch) {
+    projectsSearch.addEventListener("input", function () {
+      projectQuery = projectsSearch.value.trim().toLowerCase();
+      projectsExpanded = !!projectQuery;
+      syncProjectsCollapse();
+    });
   }
 
   projectFilterBtns.forEach(function (btn) {

@@ -52,7 +52,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="prefetch" href="curriculo.pdf">
   <script type="application/ld+json">
   {
@@ -581,8 +581,8 @@
         <header class="section__head" data-reveal>
           <span class="section__mark" aria-hidden="true"></span>
           <h2 class="section__title">Projetos</h2>
-          <p class="section__lede">Ferramentas que eu mesmo uso no campo e aplicações que desenvolvo com a base de
-            Engenharia de Software — tudo público no GitHub.</p>
+          <p class="section__lede">Todos os meus repositórios públicos do GitHub em um só lugar: ferramentas que uso no campo,
+            aplicações de software e projetos de conteúdo e web. Use os filtros ou a busca para explorar.</p>
         </header>
         <div class="projects__filters" role="group" aria-label="Filtrar projetos por área">
           <button class="projects__filter is-active" type="button" data-project-filter="all" aria-pressed="true">Todos</button>
@@ -590,6 +590,10 @@
           <button class="projects__filter" type="button" data-project-filter="software" aria-pressed="false">Software &amp; dados</button>
           <button class="projects__filter" type="button" data-project-filter="web" aria-pressed="false">Conteúdo &amp; web</button>
         </div>
+        <label class="projects__search">
+          <span class="projects__search-label">Buscar projeto</span>
+          <input id="projects-search" type="search" placeholder="Ex.: EPI, frota, IA, relatório…" autocomplete="off">
+        </label>
         <p class="projects__count" id="projects-count" aria-live="polite"></p>
         <ul class="projects__grid" id="projects-grid">
           <li class="projects__card projects__card--wide" data-reveal="fade" data-category="campo">
@@ -606,6 +610,16 @@
                 <a class="link-arrow" href="https://github.com/jjuniordev18/safeguard-epi" target="_blank"
                   rel="noopener noreferrer">GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
               </div>
+            </span>
+          </li>
+          <li class="projects__card projects__card--wide" data-reveal="fade" data-category="campo">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">TypeScript</p>
+              <h3 class="projects__name">drivetest</h3>
+              <p class="projects__desc">PWA offline da Aldak Tecnologia para coleta de cobertura TETRA (rede DAMM): RSSI, BER, MOS e uplink com georreferenciamento, mapa com ERBs/KML, relatórios CSV/JSON e backup cifrado — 100% no aparelho.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/drivetest" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
             </span>
           </li>
           <li class="projects__card projects__card--wide" data-reveal="fade" data-category="campo">
@@ -833,7 +847,107 @@
                 rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
             </span>
           </li>
-        </ul>
+                  <li class="projects__card" data-reveal="fade" data-category="campo">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">HTML</p>
+              <h3 class="projects__name">app-relatorio</h3>
+              <p class="projects__desc">Aplicativo para criação de relatório fotográfico de inspeções e manutenções em campo.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/app-relatorio" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="campo">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">HTML</p>
+              <h3 class="projects__name">controle-estoque-sonda</h3>
+              <p class="projects__desc">Controle de estoque com Firebase: cadastro, movimentações e consulta rápida para a operação.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/controle-estoque-sonda" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="web">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">HTML</p>
+              <h3 class="projects__name">fertec-cursos</h3>
+              <p class="projects__desc">Landing page institucional da FERTEC Cursos e Treinamentos: captação para Normas Regulamentadoras, máquinas e equipamentos e combate a incêndio.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/fertec-cursos" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="web">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">HTML</p>
+              <h3 class="projects__name">Meu_Site</h3>
+              <p class="projects__desc">Este site pessoal: portfólio com trajetória, competências, projetos e contatos — tema claro/escuro, PWA e acessibilidade.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/Meu_Site" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="web">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">TypeScript</p>
+              <h3 class="projects__name">Saas-LoL</h3>
+              <p class="projects__desc">Topo do Rift: guias de campeões da rota superior do League of Legends, com builds, runas, feitiços e ordem de habilidades.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/Saas-LoL" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="web">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">HTML</p>
+              <h3 class="projects__name">site-rangel-brasil</h3>
+              <p class="projects__desc">Portfólio técnico de especialista em redes privadas LTE/5G e infraestrutura crítica para mineração e sites isolados.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/site-rangel-brasil" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="web">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">Python</p>
+              <h3 class="projects__name">trilha-ia</h3>
+              <p class="projects__desc">Trilha para aprender Inteligência Artificial de forma gratuita, estruturada e em português — do iniciante ao avançado.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/trilha-ia" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="software">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">GitHub</p>
+              <h3 class="projects__name">time-ia-linux</h3>
+              <p class="projects__desc">Repositório de estudos e experimentos com Inteligência Artificial em ambiente Linux.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/time-ia-linux" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="software">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">TypeScript</p>
+              <h3 class="projects__name">Vocal-Remover-Web</h3>
+              <p class="projects__desc">Aplicação web para remoção/separação de vocal de áudios, com interface moderna em Next.js.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/Vocal-Remover-Web" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="projects__card" data-reveal="fade" data-category="software">
+            <span class="projects__card__bg"></span>
+            <span class="projects__card__inner">
+              <p class="projects__lang">HTML</p>
+              <h3 class="projects__name">voice-clone</h3>
+              <p class="projects__desc">Clonagem de voz local e offline (XTTS-v2, pt-BR): narre roteiros na sua própria voz, com consentimento e proveniência — nada sai da máquina.</p>
+              <a class="link-arrow" href="https://github.com/jjuniordev18/voice-clone" target="_blank"
+                rel="noopener noreferrer">Ver no GitHub <span class="link-arrow__glyph" aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+</ul>
         <button class="timeline-toggle projects__toggle" id="projects-toggle" type="button" aria-expanded="false"
           aria-controls="projects-grid">
           <span>Mostrar mais projetos</span>
@@ -938,7 +1052,7 @@
     </svg>
     <span class="to-top__label">Topo</span>
   </button>
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
