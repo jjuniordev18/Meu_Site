@@ -729,7 +729,7 @@ html[data-theme="light"] .profile-card__role {
   border: none;
   border-radius: 20px;
   font-family: var(--font-outlier);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.4rem 0.8rem;
@@ -743,7 +743,7 @@ html[data-theme="light"] .profile-card__btn {
 }
 .profile-card__btn:hover {
   background: var(--color-accent);
-  color: var(--color-paper);
+  color: #fff;
 }
 html[data-theme="light"] .profile-card__btn:hover {
   background: var(--color-accent);
