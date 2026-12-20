@@ -2,7 +2,7 @@
 
 Site pessoal e portfólio de **Josué Gomes** — Telecom & Engenharia de Software, mais de 20 anos de campo em redes que não podem falhar.
 
-**No ar:** https://jjuniordev18.github.io/Meu_Site/
+**No ar:** https://juniorgomesdev.com.br/
 
 ## O que tem no site
 
@@ -18,4 +18,4 @@ HTML, CSS e JavaScript puros — sem framework e sem build. Service worker para 
 ---
 
 **Autor:** Josué Gomes — Telecom & Engenharia de Software
-[Site](https://jjuniordev18.github.io/Meu_Site/) · [GitHub](https://github.com/jjuniordev18) · [Blog CodeX // IA](https://jjuniordev18.github.io/codex-blog/)
+[Site](https://juniorgomesdev.com.br/) · [GitHub](https://github.com/jjuniordev18) · [Blog CodeX // IA](https://blog.juniorgomesdev.com.br/)
